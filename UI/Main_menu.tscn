@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c14f6dkd83day"]
+
+[ext_resource type="Texture2D" uid="uid://3xoakiruldno" path="res://Assets/Backgrounds/Main_Menu.png" id="1_7sp8y"]
+[ext_resource type="Script" uid="uid://b2fd3h467vr3s" path="res://Scenes/button.gd" id="1_pc006"]
+[ext_resource type="Script" uid="uid://7qrt0n50vc82" path="res://Scenes/button_2.gd" id="3_f7j37"]
+
+[node name="Node2D" type="Node2D" unique_id=229034960]
+
+[node name="Button" type="Button" parent="." unique_id=1083305259]
+offset_left = 236.0
+offset_top = 459.0
+offset_right = 588.0
+offset_bottom = 589.0
+script = ExtResource("1_pc006")
+
+[node name="Button2" type="Button" parent="." unique_id=1851870081]
+offset_left = 683.0
+offset_top = 458.0
+offset_right = 918.0
+offset_bottom = 587.0
+script = ExtResource("3_f7j37")
+
+[node name="MainMenu" type="Sprite2D" parent="." unique_id=1979594040]
+position = Vector2(576.55554, 324.68753)
+scale = Vector2(0.60057867, 0.6005788)
+texture = ExtResource("1_7sp8y")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
+[connection signal="pressed" from="Button2" to="Button2" method="_on_pressed"]

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bxghvlurlips4"]
+
+[ext_resource type="Script" uid="uid://c1yhjccbbchfs" path="res://Interactables/door_test.gd" id="1_pxh68"]
+[ext_resource type="Texture2D" uid="uid://dmwrse5wk1ses" path="res://Assets/Doors/door_purple.png" id="2_pxh68"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_igm6l"]
+size = Vector2(23.375, 56.5)
+
+[node name="Door" type="Area2D" unique_id=1102456739]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_pxh68")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=130794118]
+scale = Vector2(1.5, 2.375)
+texture = ExtResource("2_pxh68")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1474116066]
+shape = SubResource("RectangleShape2D_igm6l")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

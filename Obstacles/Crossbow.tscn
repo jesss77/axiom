@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://uxxnju58jaiu"]
+
+[ext_resource type="Script" uid="uid://cihq8gat6v1l2" path="res://Obstacles/crossbow.gd" id="1_aty0k"]
+[ext_resource type="Texture2D" uid="uid://dck6pj83hydvb" path="res://Assets/damage/crossbo.png" id="2_fq705"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7n33h"]
+size = Vector2(33.863514, 23.364464)
+
+[sub_resource type="Animation" id="Animation_gnk1p"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_fq705"]
+resource_name = "arrow"
+length = 0.7500125
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [1, 2, 3]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.625),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_shoot"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_62y66"]
+resource_name = "idle"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gnk1p"]
+_data = {
+&"RESET": SubResource("Animation_gnk1p"),
+&"arrow": SubResource("Animation_fq705"),
+&"idle": SubResource("Animation_62y66")
+}
+
+[node name="Crossbow" type="CharacterBody2D" unique_id=222110949]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_aty0k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=827476269]
+position = Vector2(-0.50000143, 0.51636076)
+scale = Vector2(1.7422884, 1.3254008)
+shape = SubResource("RectangleShape2D_7n33h")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1338234258]
+position = Vector2(42, 0)
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1788469082]
+wait_time = 0.8
+autostart = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1300987481]
+libraries/ = SubResource("AnimationLibrary_gnk1p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=123181089]
+scale = Vector2(2, 2)
+texture = ExtResource("2_fq705")
+hframes = 4
+frame = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1217185495]
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

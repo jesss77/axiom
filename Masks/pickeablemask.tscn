@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://4k1qamqqy78o"]
+
+[ext_resource type="Script" uid="uid://7eo3ns06y3ox" path="res://Masks/pickeablemask.gd" id="1_lhgrm"]
+[ext_resource type="Texture2D" uid="uid://cc73bpb5qaplk" path="res://Assets/sprites/masks/base_mask.png" id="2_miv0b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ievyi"]
+radius = 9.0
+
+[node name="Area2D" type="Area2D" unique_id=1582392903]
+collision_mask = 2
+script = ExtResource("1_lhgrm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1526905752]
+position = Vector2(0.5, 0)
+scale = Vector2(1.0625, 1)
+texture = ExtResource("2_miv0b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=370704700]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_ievyi")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

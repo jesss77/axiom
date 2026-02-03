@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://xauj7kwd3513"]
+
+[ext_resource type="Script" uid="uid://qxisykmte77n" path="res://Obstacles/swinging.gd" id="1_2qyml"]
+[ext_resource type="Texture2D" uid="uid://bb5q3w5ynhc8i" path="res://Assets/damage/sword.png" id="2_whlsy"]
+[ext_resource type="PackedScene" uid="uid://bm4j4xcwamsus" path="res://Areas/Death_Area.tscn" id="3_whlsy"]
+
+[sub_resource type="Animation" id="Animation_2qyml"]
+resource_name = "axe"
+length = 2.2
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.6666667, 1, 1.2115055, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [2.0943951023931953, 1.3962634, -1.3962634, -2.0943951023931953, -2.0943951023931953, -1.3962634, 2.0943951023931953]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hdo5b"]
+_data = {
+&"axe": SubResource("Animation_2qyml")
+}
+
+[node name="Area2D" type="Node2D" unique_id=184283205]
+rotation = -1.69792
+script = ExtResource("1_2qyml")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1337751586]
+libraries/ = SubResource("AnimationLibrary_hdo5b")
+speed_scale = 0.8
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1473253010]
+position = Vector2(0, 31)
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1182007422]
+position = Vector2(-0.20806746, -12.001137)
+rotation = 2.3561945
+texture = ExtResource("2_whlsy")
+
+[node name="Area2D2" parent="Node2D" unique_id=1703253476 instance=ExtResource("3_whlsy")]
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="Node2D/Area2D2" index="0" unique_id=224274392]
+position = Vector2(-0.27146724, -6.5577984)
+
+[node name="Icon" parent="Node2D/Area2D2" index="1" unique_id=1750235463]
+visible = false
+
+[editable path="Node2D/Area2D2"]

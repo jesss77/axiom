@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b73atuwv4whwm"]
+
+[ext_resource type="Script" uid="uid://dxi30k3o2yyln" path="res://Scenes/proceed_button.gd" id="1_feyax"]
+[ext_resource type="Texture2D" uid="uid://1b6v8jnd7jbe" path="res://Assets/Backgrounds/Tutorial.png" id="1_ka2pi"]
+
+[node name="Node2D" type="Node2D" unique_id=336384387]
+
+[node name="Button" type="Button" parent="." unique_id=1696457197]
+offset_right = 1156.0
+offset_bottom = 648.0
+script = ExtResource("1_feyax")
+
+[node name="Tutorial" type="Sprite2D" parent="." unique_id=1046608470]
+position = Vector2(576.5, 324)
+scale = Vector2(0.6005208, 0.59999996)
+texture = ExtResource("1_ka2pi")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

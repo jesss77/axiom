@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://dp1s6gs862r4u"]
+
+[ext_resource type="Script" uid="uid://bt87ww5xexknw" path="res://Scripts/LevelManager.gd" id="1_her64"]
+[ext_resource type="PackedScene" uid="uid://cp4nuehwfyf5i" path="res://Interactables/door_test.tscn" id="1_snvrs"]
+[ext_resource type="PackedScene" uid="uid://bf83u2gup7kb5" path="res://Player/player_test_2d.tscn" id="3_4ga2p"]
+[ext_resource type="PackedScene" uid="uid://uxxnju58jaiu" path="res://Obstacles/Crossbow.tscn" id="3_07oe7"]
+[ext_resource type="PackedScene" uid="uid://cgpbvrdlplt1f" path="res://Obstacles/Arrow_test.tscn" id="4_07oe7"]
+[ext_resource type="PackedScene" uid="uid://4k1qamqqy78o" path="res://Masks/pickeablemask.tscn" id="6_her64"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8haae"]
+size = Vector2(1206, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_10bxd"]
+size = Vector2(4, 686)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_snvrs"]
+size = Vector2(0, 696.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ga2p"]
+size = Vector2(138, 29.125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_07oe7"]
+size = Vector2(70, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sfbs1"]
+size = Vector2(424.5, 25.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_her64"]
+size = Vector2(87, 182)
+
+[sub_resource type="TileSet" id="TileSet_her64"]
+
+[node name="Level 1" type="Node2D" unique_id=250068324]
+
+[node name="LevelManager" type="Node2D" parent="." unique_id=1290606397]
+script = ExtResource("1_her64")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=835746843]
+position = Vector2(574, 322)
+
+[node name="Borders" type="StaticBody2D" parent="." unique_id=940518143]
+
+[node name="Border_down" type="CollisionShape2D" parent="Borders" unique_id=1883191370]
+position = Vector2(589, 648)
+shape = SubResource("RectangleShape2D_8haae")
+
+[node name="Border_up" type="CollisionShape2D" parent="Borders" unique_id=1541281074]
+position = Vector2(580, 1)
+shape = SubResource("RectangleShape2D_8haae")
+
+[node name="Border_left" type="CollisionShape2D" parent="Borders" unique_id=750732270]
+position = Vector2(2, 321)
+shape = SubResource("RectangleShape2D_10bxd")
+
+[node name="Border_right" type="CollisionShape2D" parent="Borders" unique_id=863178312]
+position = Vector2(1150, 332)
+shape = SubResource("RectangleShape2D_snvrs")
+
+[node name="Door" parent="." unique_id=1102456739 instance=ExtResource("1_snvrs")]
+position = Vector2(52, 627)
+collision_layer = 1
+collision_mask = 1
+next_scene_path = "uid://bd1smqk1gw6i7"
+
+[node name="Door2" parent="." unique_id=266241482 instance=ExtResource("1_snvrs")]
+position = Vector2(1105, 193)
+scale = Vector2(1.2435781, 1.1280124)
+collision_layer = 1
+collision_mask = 1
+next_scene_path = "uid://bd1smqk1gw6i7"
+
+[node name="Platforms" type="StaticBody2D" parent="." unique_id=1581503815]
+position = Vector2(-3, -33)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms" unique_id=1314656208]
+position = Vector2(1064, 587)
+shape = SubResource("RectangleShape2D_4ga2p")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Platforms" unique_id=183103723]
+position = Vector2(605, 522)
+shape = SubResource("RectangleShape2D_4ga2p")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Platforms" unique_id=1111976096]
+position = Vector2(84, 424)
+shape = SubResource("RectangleShape2D_4ga2p")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Platforms" unique_id=388061338]
+position = Vector2(878, 490.5)
+shape = SubResource("RectangleShape2D_07oe7")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Platforms" unique_id=1380677235]
+position = Vector2(941.75, 268)
+shape = SubResource("RectangleShape2D_sfbs1")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Platforms" unique_id=216785118]
+position = Vector2(382, 307)
+shape = SubResource("RectangleShape2D_sfbs1")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=343144639]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls" unique_id=238476041]
+position = Vector2(351, 93)
+shape = SubResource("RectangleShape2D_her64")
+
+[node name="Crossbow" parent="." unique_id=222110949 instance=ExtResource("3_07oe7")]
+position = Vector2(1081, 407)
+collision_layer = 2
+arrow_scene = ExtResource("4_07oe7")
+
+[node name="Muzzle" parent="Crossbow" index="1" unique_id=1338234258]
+position = Vector2(-42, 2)
+
+[node name="CharacterBody2D" parent="." unique_id=1052628466 instance=ExtResource("3_4ga2p")]
+position = Vector2(156, 533)
+scale = Vector2(3, 3)
+
+[node name="JumpMask" parent="." unique_id=1582392903 instance=ExtResource("6_her64")]
+position = Vector2(295, 631)
+
+[node name="JumpMask2" parent="." unique_id=376625449 instance=ExtResource("6_her64")]
+position = Vector2(859, 426)
+
+[node name="JumpMask3" parent="." unique_id=1210967383 instance=ExtResource("6_her64")]
+position = Vector2(581, 469)
+
+[node name="JumpMask4" parent="." unique_id=822115852 instance=ExtResource("6_her64")]
+position = Vector2(375, 254)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1543628808]
+tile_set = SubResource("TileSet_her64")
+
+[editable path="Crossbow"]

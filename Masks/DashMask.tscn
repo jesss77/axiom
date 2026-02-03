@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b2jwdm0r38rc2"]
+
+[ext_resource type="Script" uid="uid://7eo3ns06y3ox" path="res://Masks/pickeablemask.gd" id="1_fwjlq"]
+[ext_resource type="Texture2D" uid="uid://bavoylmm5eaaf" path="res://Assets/sprites/masks/dash_mask.png" id="1_rc7j7"]
+
+[sub_resource type="Gradient" id="Gradient_fwjlq"]
+colors = PackedColorArray(1, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_poftn"]
+gradient = SubResource("Gradient_fwjlq")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.2, 0.3)
+metadata/_snap_enabled = true
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ievyi"]
+radius = 9.0
+
+[node name="Area2D" type="Area2D" unique_id=1582392903]
+collision_mask = 2
+script = ExtResource("1_fwjlq")
+mask_id = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1526905752]
+position = Vector2(0.5, 0)
+scale = Vector2(1.0625, 1)
+texture = ExtResource("1_rc7j7")
+
+[node name="PointLight2D" type="PointLight2D" parent="Sprite2D" unique_id=66983482]
+position = Vector2(1, 0)
+texture = SubResource("GradientTexture2D_poftn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=370704700]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_ievyi")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

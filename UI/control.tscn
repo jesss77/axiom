@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://jxn24au7pbmh"]
+
+[ext_resource type="Script" uid="uid://c1jjcshga4y4q" path="res://ui/ui.gd" id="1_2mc8b"]
+[ext_resource type="Texture2D" uid="uid://dqlu8ikc10x4w" path="res://Assets/masks/jumpbigmask.png" id="1_qh227"]
+[ext_resource type="Texture2D" uid="uid://0se1anhjuahi" path="res://Assets/masks/bigmask.png" id="2_2mc8b"]
+[ext_resource type="Texture2D" uid="uid://l7gk2evtsrrw" path="res://Assets/masks/flipbigmask.png" id="3_sm8s4"]
+[ext_resource type="Texture2D" uid="uid://1jrt2hbvrpuw" path="res://Assets/masks/bigmaskglide.png" id="4_dx307"]
+
+[node name="Control" type="Control" unique_id=155740676]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2mc8b")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1068675774]
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1504466780]
+position = Vector2(160, 32)
+texture = ExtResource("1_qh227")
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=1456857019]
+position = Vector2(352, 32)
+texture = ExtResource("2_2mc8b")
+
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer" unique_id=1060436317]
+position = Vector2(736, 32)
+texture = ExtResource("3_sm8s4")
+
+[node name="Sprite2D4" type="Sprite2D" parent="CanvasLayer" unique_id=2016520322]
+position = Vector2(544, 32)
+texture = ExtResource("4_dx307")
+
+[node name="jump" type="RichTextLabel" parent="CanvasLayer" unique_id=1606667155]
+offset_left = 256.0
+offset_top = 16.0
+offset_right = 296.0
+offset_bottom = 56.0
+
+[node name="dash" type="RichTextLabel" parent="CanvasLayer" unique_id=2021791262]
+offset_left = 448.0
+offset_top = 16.0
+offset_right = 488.0
+offset_bottom = 56.0
+
+[node name="glide" type="RichTextLabel" parent="CanvasLayer" unique_id=541276018]
+offset_left = 640.0
+offset_top = 16.0
+offset_right = 680.0
+offset_bottom = 56.0
+
+[node name="flip" type="RichTextLabel" parent="CanvasLayer" unique_id=1350748004]
+offset_left = 832.0
+offset_top = 16.0
+offset_right = 872.0
+offset_bottom = 56.0
